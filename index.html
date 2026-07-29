@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-container">
+        <header class="app-header">
+            <h1>My notes</h1>
+        </header>
+
+        <section class="note-grid" id="notesGrid">
+            <div class="note-card">
+                <p class="note-text">This is a test for looking how card be !!</p>
+                <span class="note-data"> 29 juilay 2026 </span>
+            </div>
+        </section>
+
+        <button class="fab-btn" id="openKodalBtn" aria-label="add a note">+</button>
+
+        <div class="model-overlay-hidden" id="noteModal">
+            <div class="Modal-content">
+                <h2>New note</h2>
+                <textarea id="noteInput" placeholder="write your things here ... " rows="4+"></textarea>
+                <div class="model-action">
+                    <button id="addNoteBtn" class="btn-primary">Save</button>
+                    <button class="btn-secondary" id="closeModalBtn">close</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
