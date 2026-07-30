@@ -17,8 +17,8 @@ closeModalBtn.addEventListener('click' , function(){
     closeModal();
 });
 
-addNoteBtn.addEventListener('click' , function(){
-    const text = noteInput.ariaValueMax.trim();
+addNoteBtn.addEventListener('click' , function() {
+    const text = noteInput.value.trim();
 
     if(text !== ""){
         creatNoteCard(text);
@@ -32,4 +32,29 @@ function closeModal(){
     noteModal.classList.add('hidden');
     noteModal.classList.remove('modal-overlay');
     noteInput.value = "";
+}
+
+function createNoteCard(text){
+    const noteCard = document.createElement('div');
+    noteCard.classList.add('note-card');
+
+    const noteText =  document.createElement('p');
+    noteText.classList.add('note-text');
+    noteText.textContent = text ; 
+
+    const noteData = document.createElement('span');
+    noteData.classList.add('note-data');
+
+    const currentData = new Date().tolocalDateString('en-GB' , {
+        day: 'numeric' ,
+        month: 'short',
+        year: 'numeric',
+    });
+
+    noteData.textContent = currentData ;
+
+    noteCard.appendChild(noteText);
+    noteCard.appendChild(noteData);
+
+    notesGrid.appendChild(noteCard);
 }
