@@ -21,8 +21,8 @@ addNoteBtn.addEventListener('click' , function() {
     const text = noteInput.value.trim();
 
     if(text !== ""){
-        creatNoteCard(text);
-        closeModel();
+        createNoteCard(text);
+        closeModal();
     }else{
         alert("please write your note !! ");
     }
@@ -45,10 +45,10 @@ function createNoteCard(text){
     const noteData = document.createElement('span');
     noteData.classList.add('note-data');
 
-    const currentData = new Date().tolocalDateString('en-GB' , {
-        day: 'numeric' ,
+const currentData = new Date().toLocaleDateString('en-GB', {
+        day: 'numeric',
         month: 'short',
-        year: 'numeric',
+        year: 'numeric'
     });
 
     noteData.textContent = currentData ;
